@@ -46,6 +46,7 @@ Using the `CloneModelViewAttribute` in your Bussiness Objects you can:
 The module is tested on Azure for each build with these [tests](https://github.com/eXpandFramework/Packages/tree/master/src/Tests/Modules/CloneModelView)
 
 ### Examples
+### Examples
 The module is integrated with the following eXpandFramework modules: `Dashboard, ExcelImporter, ModelDifference, System`,
 
 Next snippet is taken from the ModelDifference module.
