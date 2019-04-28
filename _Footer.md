@@ -1,1 +1,1 @@
-[How to Debug eXpandFramework](https://github.com/eXpandFramework/eXpand/wiki/HowToDebug)
+[How to Debug eXpandFramework](https://github.com/eXpandFramework/eXpand/wiki/HowToDebug), [Efficient package management](https://github.com/eXpandFramework/DevExpress.XAF/wiki/Efficient-package-management)
