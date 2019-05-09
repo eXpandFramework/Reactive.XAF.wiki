@@ -1,1 +1,1 @@
-[How to Debug eXpandFramework](https://github.com/eXpandFramework/eXpand/wiki/HowToDebug), [Efficient package management](https://github.com/eXpandFramework/DevExpress.XAF/wiki/Efficient-package-management)
+[How to Debug eXpandFramework](https://github.com/eXpandFramework/eXpand/wiki/HowToDebug), [Efficient package management](https://github.com/eXpandFramework/DevExpress.XAF/wiki/Efficient-package-management), [How to boost your DevExpress Debugging Experience](https://github.com/eXpandFramework/DevExpress.XAF/wiki/How-to-boost-your-DevExpress-Debugging-Experience)
