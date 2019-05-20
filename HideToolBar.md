@@ -46,6 +46,6 @@ The module is tested on Azure for each build with these [tests](https://github.c
 ### Examples
 The module is integrated with the `ExcelImporter`.
 
-Next screenshot is an example from ExcelImporter from the view tha maps the Excel columns with the BO members. On the right side the nested ListView has the HideToolBar set to true.
+Next screenshot is an example from ExcelImporter from the view that maps the Excel columns with the BO members. On the right side the nested ListView has the HideToolBar set to true.
 
 ![image](https://user-images.githubusercontent.com/159464/55381194-238e6500-552b-11e9-8314-f1b1132d09f3.png)
