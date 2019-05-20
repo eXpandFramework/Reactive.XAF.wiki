@@ -3,7 +3,7 @@
 [![GitHub issues](https://img.shields.io/github/issues/eXpandFramework/expand/HideToolBar.svg)](https://github.com/eXpandFramework/eXpand/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3AStandalone_xaf_modules+HideToolBar) [![GitHub close issues](https://img.shields.io/github/issues-closed/eXpandFramework/eXpand/HideToolBar.svg)](https://github.com/eXpandFramework/eXpand/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aclosed+sort%3Aupdated-desc+label%3AStandalone_XAF_Modules+HideToolBar)
 # About 
 
-The `HIdeToolBar` package can be used to hide the Nested ListView toolbar. The module extends the model with the `IModelListView.HIdeToolBar` attribute to true. The implemented scenarios are described in the details section.
+The `HIdeToolBar` package can be used to hide the Nested ListView toolbar. The module extends the model with the `IModelListView.HideToolBar` attribute. The implemented scenarios are described in the details section.
 ## Installation 
 1. First you need the nuget package so issue this command to the `VS Nuget package console` 
 
@@ -36,9 +36,9 @@ For [Bugs](https://github.com/eXpandFramework/eXpand/issues/new?assignees=apobek
 ## Details
 The module satisfies the following conditions:
 1. For all `Nested ListView` with `HIdeToolBar` attribute enabled a signal will be created out of the [View.ControlsCreated](https://documentation.devexpress.com/eXpressAppFramework/DevExpress.ExpressApp.View.ControlsCreated.event) and the [QueryCanChangeCurrentObject](https://documentation.devexpress.com/eXpressAppFramework/DevExpress.ExpressApp.View.QueryCanChangeCurrentObject.event) events. For each signal emit the `View.ObjectSpace.CommitChanges()` is called.
-2. When the `ASPxListEditor` of any `ListView` with `AllowEdit` in `BatchEdit` mode and `HIdeToolBar` loses focus (`Client side`) then `View.ObjectSpace.CommitChanges()` is called.
+2. For Windows platform in addition to the ToolBar the `DevExpress.ExpressApp.Win.SystemModule.ToolbarVisibilityController` will be disabled which controls the Show Toolbar context menu.
 
-![image](https://user-images.githubusercontent.com/159464/56097334-50fbeb00-5efb-11e9-921b-08f6c2d5b607.png)
+![image](https://user-images.githubusercontent.com/159464/58032948-418c4500-7b2c-11e9-96bc-f853bd4b9287.png)
 
 ### Tests
 The module is tested on Azure for each build with these [tests](https://github.com/eXpandFramework/Packages/tree/master/src/Tests/Modules/HIdeToolBar)
@@ -46,6 +46,6 @@ The module is tested on Azure for each build with these [tests](https://github.c
 ### Examples
 The module is integrated with the `ExcelImporter`.
 
-Next screenshot is an example from ExcelImporter from the view tha maps the Excel columns with the BO members. Both the DetailView and its nested ListView have HIdeToolBar set to true.
+Next screenshot is an example from ExcelImporter from the view tha maps the Excel columns with the BO members. On the right side the nested ListView has the HideToolBar set to true.
 
 ![image](https://user-images.githubusercontent.com/159464/55381194-238e6500-552b-11e9-8314-f1b1132d09f3.png)
