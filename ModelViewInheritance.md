@@ -26,7 +26,7 @@ The module follows the Nuget [Version Basics](https://docs.microsoft.com/en-us/n
 |<!-- -->|<!-- -->
 |----|----
 |**DevExpress.ExpressApp**|**Any**
-|Fasterflect.Netstandard|1.0.9
+|fasterflect|2.1.3
  |Moq|4.12.0
  |System.ValueTuple|4.5.0
  |[Xpand.VersionConverter](https://github.com/eXpandFramework/DevExpress.XAF/tree/master/tools/Xpand.VersionConverter)|1.0.33

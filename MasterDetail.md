@@ -27,7 +27,7 @@ The module follows the Nuget [Version Basics](https://docs.microsoft.com/en-us/n
 |----|----
 |**DevExpress.Data**|**Any**
  |**DevExpress.ExpressApp**|**Any**
-|Fasterflect.Netstandard|1.0.9
+|fasterflect|2.1.3
  |Ryder|0.8.0
  |System.Reactive|4.1.5
  |System.ValueTuple|4.5.0
