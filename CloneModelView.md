@@ -30,7 +30,7 @@ The module follows the Nuget [Version Basics](https://docs.microsoft.com/en-us/n
 |----|----
 |**DevExpress.ExpressApp**|**Any**
 |System.ValueTuple|4.5.0
- |[Xpand.VersionConverter](https://github.com/eXpandFramework/DevExpress.XAF/tree/master/tools/Xpand.VersionConverter)|1.0.33
+ |[Xpand.VersionConverter](https://github.com/eXpandFramework/DevExpress.XAF/tree/master/tools/Xpand.VersionConverter)|1.0.34
 
 ## Issues-Debugging-Troubleshooting
 
@@ -40,6 +40,7 @@ If the package is installed in a way that you do not have access to uninstall it
 ```ps1
 ((Xpand.XAF.Modules.CloneModelViewModule) Application.Modules.FindModule(typeof(Xpand.XAF.Modules.CloneModelViewModule))).Unload();
 ```
+
 ## Details
 Using the `CloneModelViewAttribute` in your Bussiness Objects you can:
 1. Create one or many `DetailViews` or `ListViews` or `LookupListViews`.
