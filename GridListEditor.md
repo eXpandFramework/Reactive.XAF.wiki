@@ -46,7 +46,7 @@ If the package is installed in a way that you do not have access to uninstall it
 ```
 
 ## Details
-To freeze the TopRowIndex of a listview add a new rule to your model as in next image.
+To freeze the TopRowIndex of a ListView when its collectionsource get reloaded add a new rule to your model as in next image.
 
 ![image](https://user-images.githubusercontent.com/159464/64824092-c9a5c700-d5c1-11e9-96b8-5267876fa7c4.png)
 
@@ -55,12 +55,4 @@ The module is tested on Azure for each build with these [tests](https://github.c
 
 ### Examples
 
-The module is valuable in scenarios similar to:
-1. When you want to `navigate` from a `ListView` to a `DetailView` without the intermediate view which is set to View GridListEditor.
-2. When you develop a `master-detail` layout and you want to control the GridListEditor state of your
-
-`XtraDashboardModule` ,`ExcelImporterModule` are modules that use the `GridListEditorModule`.  
-
-Next screenshot is an example from ExcelImporter from the view tha maps the Excel columns with the BO members. 
-
-![image](https://user-images.githubusercontent.com/159464/55381194-238e6500-552b-11e9-8314-f1b1132d09f3.png)
+The module is valuable in scenarios where an external signal notifies about new data and you refresh your View. Such an example is the [Reactive.Logger.Client](https://github.com/eXpandFramework/DevExpress.XAF/tree/lab/src/Modules/Reactive.Logger.Client.Win)
