@@ -46,9 +46,9 @@ If the package is installed in a way that you do not have access to uninstall it
 ```
 
 ## Details
-The module extends the `IModelDetailView` interface with the `IModelDetailViewGridListEditor`. 
+To freeze the TopRowIndex of a listview add a new rule to your model as in next image.
 
-![image](https://user-images.githubusercontent.com/159464/55380067-b7f6c880-5527-11e9-96a1-053fd44095e7.png)
+![image](https://user-images.githubusercontent.com/159464/64824092-c9a5c700-d5c1-11e9-96b8-5267876fa7c4.png)
 
 ### Tests
 The module is tested on Azure for each build with these [tests](https://github.com/eXpandFramework/Packages/tree/master/src/Tests/GridListEditor)
