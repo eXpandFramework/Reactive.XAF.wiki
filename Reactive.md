@@ -63,3 +63,4 @@ And so on, the sky is the limit here as you can write custom operators just like
 The module is tested on Azure for each build with these [tests](https://github.com/eXpandFramework/Packages/tree/master/src/Tests/Reactive)
 
 ### Examples
+All Xpand.XAF.Modules that reference this package are developed the RX way.
