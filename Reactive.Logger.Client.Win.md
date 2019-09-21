@@ -3,7 +3,7 @@
 [![GitHub issues](https://img.shields.io/github/issues/eXpandFramework/expand/Reactive.Logger.Client.Win.svg)](https://github.com/eXpandFramework/eXpand/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3AStandalone_xaf_modules+Reactive.Logger.Client.Win) [![GitHub close issues](https://img.shields.io/github/issues-closed/eXpandFramework/eXpand/Reactive.Logger.Client.Win.svg)](https://github.com/eXpandFramework/eXpand/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aclosed+sort%3Aupdated-desc+label%3AStandalone_XAF_Modules+Reactive.Logger.Client.Win)
 # About 
 
-The `Reactive.Logger.Client.Win` is a XAF Windows Forms application capable to connect to any XAF application that has the [Reactive.Logger.Hub](https://github.com/eXpandFramework/DevExpress.XAF/tree/lab/src/Modules/Reactive.Logger.Hub) module installed. More in the details section.
+The `Reactive.Logger.Client.Win` is a XAF Windows Forms application capable to connect to any XAF application that has the [Reactive.Logger.Hub](https://github.com/eXpandFramework/DevExpress.XAF/tree/master/src/Modules/Reactive.Logger.Hub) module installed. More in the details section.
 
 The module uses the next two strategies:
 1. It monitors the `DetailView` creation and modifies its Reactive.Logger.Client.Win property according to model configuration. However later Reactive.Logger.Client.Win property modifications are allowed.
@@ -48,21 +48,13 @@ If the package is installed in a way that you do not have access to uninstall it
 
 ## Details
 The client will connect and persist remote calls that describe the pipeline flow. Bellow is a screencast when running the client and execute one of our tests. The `Bind_Only_NullAble_Properties_That_are_not_Null` test makes sure that the `ModelMapper` module will only bind those model properties that have value.
-![client](https://user-images.githubusercontent.com/159464/65378834-027f2380-dcc7-11e9-82cd-6e3f76c452bd.gif)
+![2019-09-21_23-53-04](https://user-images.githubusercontent.com/159464/65379147-1da06200-dccc-11e9-93c4-98c3a21ea3ed.gif)
 
-The 
+The information can be overwhelming however simple filters let us extra very useful data as to what the ModelMapper did. 
 
+The client is Hybrid logger and and uses both the Logger and the Hub so everything discussed there applies also here.
 ### Tests
 The module is tested on Azure for each build with these [tests](https://github.com/eXpandFramework/Packages/tree/master/src/Tests/Reactive.Logger.Client.Win)
 
 ### Examples
-
-The module is valuable in scenarios similar to:
-1. When you want to `navigate` from a `ListView` to a `DetailView` without the intermediate view which is set to View Reactive.Logger.Client.Win.
-2. When you develop a `master-detail` layout and you want to control the Reactive.Logger.Client.Win state of your
-
-`XtraDashboardModule` ,`ExcelImporterModule` are modules that use the `Reactive.Logger.Client.WinModule`.  
-
-Next screenshot is an example from ExcelImporter from the view tha maps the Excel columns with the BO members. 
-
-![image](https://user-images.githubusercontent.com/159464/55381194-238e6500-552b-11e9-8314-f1b1132d09f3.png)
+Head to [Reactive.Logger](https://github.com/eXpandFramework/DevExpress.XAF/tree/lab/src/Modules/Reactive.Logger)
