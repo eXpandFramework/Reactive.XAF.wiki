@@ -32,7 +32,7 @@ The module follows the Nuget [Version Basics](https://docs.microsoft.com/en-us/n
 |**DevExpress.ExpressApp**|**Any**
  |**DevExpress.ExpressApp.Win**|**Any**
 |Fasterflect.Xpand|2.0.6
- |System.Reactive|4.2.0
+ |System.Reactive|4.1.6
  |Xpand.Extensions.XAF|0.0.1
  |[Xpand.XAF.Modules.Reactive](https://github.com/eXpandFramework/DevExpress.XAF/tree/master/src/Modules/Xpand.XAF.Modules.Reactive)|1.2.57
  |[Xpand.XAF.Modules.Reactive.Win](https://github.com/eXpandFramework/DevExpress.XAF/tree/master/src/Modules/Xpand.XAF.Modules.Reactive.Win)|0.0.11
