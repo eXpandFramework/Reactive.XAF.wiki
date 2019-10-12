@@ -31,8 +31,9 @@ The module follows the Nuget [Version Basics](https://docs.microsoft.com/en-us/n
 |Enums.NET|2.3.2
  |Fasterflect.Xpand|2.0.6
  |Mono.Cecil|0.11.0
- |System.Interactive|3.2.0
- |System.Reactive|4.1.6
+ |System.CodeDom|4.6.0
+ |System.Interactive|4.0.0
+ |System.Reactive|4.2.0
  |Xpand.Collections|1.0.1
  |Xpand.Extensions|0.0.1
  |Xpand.Extensions.XAF|0.0.1

@@ -16,8 +16,8 @@ The module follows the Nuget [Version Basics](https://docs.microsoft.com/en-us/n
 |----|----
 |**DevExpress.ExpressApp**|**Any**
 |Fasterflect.Xpand|2.0.6
- |System.Interactive|3.2.0
- |System.Reactive|4.1.6
+ |System.Interactive|4.0.0
+ |System.Reactive|4.2.0
  |Xpand.Extensions|0.0.1
  |Xpand.Extensions.XAF|0.0.1
  |Xpand.Patcher|1.0.1
