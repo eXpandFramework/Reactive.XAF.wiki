@@ -19,7 +19,7 @@ The modules follow the Nuget [Version Basics](https://docs.microsoft.com/en-us/n
 
 ### Build Status
 
-| <img src="http://logo.expandframework.com" width=150 height=68 alt="eXpandFramework logo"/> | Build | [![Custom badge](https://img.shields.io/endpoint.svg?label=Nuget.org&url=https%3A%2F%2Fxpandnugetstats.azurewebsites.net%2Fapi%2Ftotals%2FXAF)](https://www.nuget.org/packages?q=Xpand.XAF) 
+| ![image](https://user-images.githubusercontent.com/159464/66713086-c8c5a800-edae-11e9-9bc1-73ffc0c215fb.png) | **AZURE BUILD** | [![Custom badge](https://img.shields.io/endpoint.svg?label=Nuget.org&url=https%3A%2F%2Fxpandnugetstats.azurewebsites.net%2Fapi%2Ftotals%2FXAF)](https://www.nuget.org/packages?q=Xpand.XAF) 
 |----------|--------|--------
 **Stable**|[![Build Status](https://dev.azure.com/eXpandDevOps/eXpandFramework/_apis/build/status/DevExpress.XAF-Release?branchName=master)](https://dev.azure.com/eXpandDevOps/eXpandFramework/_build/latest?definitionId=25&branchName=master)|`nuget.exe list Xpand.XAF`
 **Lab**|[![Build Status](https://dev.azure.com/eXpandDevOps/eXpandFramework/_apis/build/status/Packages/XAF-Lab?branchName=lab)](https://dev.azure.com/eXpandDevOps/eXpandFramework/_build/latest?definitionId=23?branchName=lab)|`nuget.exe list Xpand.XAF -source https://xpandnugetserver.azurewebsites.net/nuget`
@@ -30,8 +30,12 @@ The modules follow the Nuget [Version Basics](https://docs.microsoft.com/en-us/n
 [![Azure DevOps Coverage](https://img.shields.io/azure-devops/coverage/eXpandDevOps/expandframework/25.svg?logo=azuredevops)](https://dev.azure.com/eXpandDevOps/eXpandFramework/_build/latest?definitionId=25)
 |XAF Version   | Release  | Lab|
 |---|---|---|
-|Latest   |  [![Azure DevOps Tests](https://img.shields.io/azure-devops/tests/expandDevOps/expandframework/25.svg?logo=azuredevops)](https://dev.azure.com/eXpandDevOps/eXpandFramework/_build/latest?definitionId=25)  |
-|18.2.10   |   ![Azure DevOps tests](https://img.shields.io/azure-devops/tests/expanddevops/expandframework/55)|
+|19.1.6   | ![Azure DevOps tests (compact)](https://img.shields.io/azure-devops/tests/expanddevops/expandframework/25?label=%20) |![Azure DevOps tests (compact)](https://img.shields.io/azure-devops/tests/expanddevops/expandframework/23?label=%20)  
+|18.2.10  ||   ![Azure DevOps tests (compact)](https://img.shields.io/azure-devops/tests/expanddevops/expandframework/55?label=%20)
+|18.1.12   ||   ![Azure DevOps tests (compact)](https://img.shields.io/azure-devops/tests/expanddevops/expandframework/56?label=%20)
+|17.2.13   ||   ![Azure DevOps tests (compact)](https://img.shields.io/azure-devops/tests/expanddevops/expandframework/57?label=%20)
+|17.1.15   ||   ![Azure DevOps tests (compact)](https://img.shields.io/azure-devops/tests/expanddevops/expandframework/58?label=%20)
+|16.2.15   ||   ![Azure DevOps tests (compact)](https://img.shields.io/azure-devops/tests/expanddevops/expandframework/59?label=%20)
 
 
 ### Issues
