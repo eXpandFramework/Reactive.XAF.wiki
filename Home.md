@@ -26,18 +26,16 @@ The modules follow the Nuget [Version Basics](https://docs.microsoft.com/en-us/n
 <sub><sup>[How do I set up a package source in Visual Studio?](https://go.microsoft.com/fwlink/?linkid=698608)</sup></sub>
 
 ### Compatibility Matrix
-
 [![Azure DevOps Coverage](https://img.shields.io/azure-devops/coverage/eXpandDevOps/expandframework/25.svg?logo=azuredevops)](https://dev.azure.com/eXpandDevOps/eXpandFramework/_build/latest?definitionId=25)
 |XAF Version   | Release  | Lab|
 |---|---|---|
-|19.1.6   | ![Azure DevOps tests (compact)](https://img.shields.io/azure-devops/tests/expanddevops/expandframework/25?label=%20) |![Azure DevOps tests (compact)](https://img.shields.io/azure-devops/tests/expanddevops/expandframework/23?label=%20)  
-|18.2.10  ||   ![Azure DevOps tests (compact)](https://img.shields.io/azure-devops/tests/expanddevops/expandframework/55?label=%20)
-|18.1.12   ||   ![Azure DevOps tests (compact)](https://img.shields.io/azure-devops/tests/expanddevops/expandframework/56?label=%20)
-|17.2.13   ||   ![Azure DevOps tests (compact)](https://img.shields.io/azure-devops/tests/expanddevops/expandframework/57?label=%20)
-|17.1.15   ||   ![Azure DevOps tests (compact)](https://img.shields.io/azure-devops/tests/expanddevops/expandframework/58?label=%20)
-|16.2.15   ||   ![Azure DevOps tests (compact)](https://img.shields.io/azure-devops/tests/expanddevops/expandframework/59?label=%20)
-
-
+|19.1.6|![Azure DevOps tests (compact)](https://img.shields.io/azure-devops/tests/expanddevops/expandframework/25?label=%20)|![Azure DevOps tests (compact)](https://img.shields.io/azure-devops/tests/expanddevops/expandframework/23?label=%20)
+|18.2.10.0||![Azure DevOps tests (compact)](https://img.shields.io/azure-devops/tests/expanddevops/expandframework/55?label=%20)
+|18.1.12.0||![Azure DevOps tests (compact)](https://img.shields.io/azure-devops/tests/expanddevops/expandframework/56?label=%20)
+|17.2.13.0||![Azure DevOps tests (compact)](https://img.shields.io/azure-devops/tests/expanddevops/expandframework/57?label=%20)
+|17.1.15.0||![Azure DevOps tests (compact)](https://img.shields.io/azure-devops/tests/expanddevops/expandframework/58?label=%20)
+|16.2.15.0||![Azure DevOps tests (compact)](https://img.shields.io/azure-devops/tests/expanddevops/expandframework/59?label=%20)
+    "
 ### Issues
 Use main project [issues](https://github.com/eXpandFramework/eXpand/issues/new?assignees=apobekiaris&labels=Question%2C+XAF&template=xaf--question.md&title=)
 
@@ -46,3 +44,6 @@ Use main project [issues](https://github.com/eXpandFramework/eXpand/issues/new?a
 ### Efficient Package Management
 
 Working with many nuget packages may be counter productive. So if you want to boost your productity make sure you go through the [Efficient Package Management](https://github.com/eXpandFramework/DevExpress.XAF/wiki/Efficient-package-management) wiki page.
+
+
+
