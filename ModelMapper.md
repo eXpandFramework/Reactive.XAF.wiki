@@ -35,10 +35,10 @@ The module follows the Nuget [Version Basics](https://docs.microsoft.com/en-us/n
  |System.Interactive|4.0.0
  |System.Reactive|4.2.0
  |Xpand.Collections|1.0.1
- |Xpand.Extensions|2.201.9.2
- |Xpand.Extensions.Reactive|2.201.9.7
- |Xpand.Extensions.XAF|2.201.9.8
- |[Xpand.XAF.Modules.Reactive](https://github.com/eXpandFramework/DevExpress.XAF/tree/master/src/Modules/Xpand.XAF.Modules.Reactive)|2.201.9.8
+ |Xpand.Extensions|2.201.9
+ |Xpand.Extensions.Reactive|2.201.9
+ |Xpand.Extensions.XAF|2.201.9
+ |[Xpand.XAF.Modules.Reactive](https://github.com/eXpandFramework/DevExpress.XAF/tree/master/src/Modules/Xpand.XAF.Modules.Reactive)|2.201.9
  |[Xpand.VersionConverter](https://github.com/eXpandFramework/DevExpress.XAF/tree/master/tools/Xpand.VersionConverter)|2.201.3
 
 ## Issues-Debugging-Troubleshooting
