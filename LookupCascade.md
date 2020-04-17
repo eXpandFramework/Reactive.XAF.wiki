@@ -72,7 +72,9 @@ To cascade the Product, Accessory pair you need to follow the next steps in orde
 5. Configure the LookupViews client datasources using the `Application/ReactiveModules/LookupCascade/ClientDatasource/LookupViews` model node. The module will serialize the participating lookupviews and send them to the client once where the client scripts will then use to cascade and synchronize the editors.
 
 Below is the model describing the above configuration used from the related EayTest on each build.
+
 https://github.com/eXpandFramework/DevExpress.XAF/blob/54b4a18d3cb48781508f587c4f40b1b75785d752/src/Tests/ALL/TestApplication/TestApplication.Web/LookupCascade/LookupCascade.xafml#L1-L49
+
 Limitations: The module stores the datasources to the [sessionStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage) which has a limit of 5mb. However they are compressed so you can store a really large number of objects. The sessionStorage is not persistent and dies when the browser is closed.
 
 Possible future improvements:
