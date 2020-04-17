@@ -73,7 +73,46 @@ To cascade the Product, Accessory pair you need to follow the next steps in orde
 
 Below is the model describing the above configuration used from the related EayTest on each build.
 
-https://github.com/eXpandFramework/DevExpress.XAF/blob/54b4a18d3cb48781508f587c4f40b1b75785d752/src/Tests/ALL/TestApplication/TestApplication.Web/LookupCascade/LookupCascade.xafml#L1-L49
+```xml
+<Application>
+  <ReactiveModules>
+    <LookupCascade>
+      <ClientDatasource>
+        <LookupViews>
+          <ClientDatasourceLookupView Id="Accesories" LookupListView="LookupCascade_Accessory_LookupListView" IsNewNode="True" />
+          <ClientDatasourceLookupView Id="Products" LookupListView="Product_LookupListView" IsNewNode="True" />
+        </LookupViews>
+      </ClientDatasource>
+    </LookupCascade>
+  </ReactiveModules>
+  <Views>
+    <ListView Id="LookupCascade_Accessory_LookupListView">
+      <Columns>
+        <ColumnInfo Id="Product" PropertyName="Product.Oid" Index="2" Caption="Product" ClientVisible="False" IsNewNode="True" Removed="True" />
+      </Columns>
+    </ListView>
+    <DetailView Id="LookupCascade_Order_DetailView">
+      <Items>
+        <PropertyEditor Id="Accessory" PropertyEditorType="Xpand.XAF.Modules.LookupCascade.ASPxLookupCascadePropertyEditor" View="LookupCascade_Accessory_LookupListView" />
+        <PropertyEditor Id="AggregatedOrders" View="LookupCascade_Order_ListView" />
+        <PropertyEditor Id="Product" PropertyEditorType="Xpand.XAF.Modules.LookupCascade.ASPxLookupCascadePropertyEditor">
+          <LookupCascade CascadeMemberViewItem="Accessory" CascadeColumnFilter="Product" />
+        </PropertyEditor>
+      </Items>
+    </DetailView>
+    <ListView Id="LookupCascade_Order_ListView" AllowEdit="True" NewItemRowPosition="Top" DetailViewID="LookupCascade_Order_DetailView">
+      <Columns>
+        <ColumnInfo Id="Product" PropertyEditorType="Xpand.XAF.Modules.LookupCascade.ASPxLookupCascadePropertyEditor" SortIndex="0" SortOrder="Ascending">
+          <LookupCascade Synchronize="True" CascadeMemberViewItem="Accessory" CascadeColumnFilter="Product" />
+        </ColumnInfo>
+        <ColumnInfo Id="Accessory" PropertyEditorType="Xpand.XAF.Modules.LookupCascade.ASPxLookupCascadePropertyEditor" View="LookupCascade_Accessory_LookupListView">
+          <LookupCascade SynchronizeMemberViewItem="Product" SynchronizeMemberLookupColumn="ProductName" />
+        </ColumnInfo>
+      </Columns>
+    </ListView>
+  </Views>
+</Application>
+```
 
 Limitations: The module stores the datasources to the [sessionStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage) which has a limit of 5mb. However they are compressed so you can store a really large number of objects. The sessionStorage is not persistent and dies when the browser is closed.
 
