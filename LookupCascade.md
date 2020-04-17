@@ -3,26 +3,28 @@
 [![GitHub issues](https://xpandshields.azurewebsites.net/github/issues/eXpandFramework/expand/LookupCascade.svg)](https://github.com/eXpandFramework/eXpand/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3AStandalone_xaf_modules+LookupCascade) [![GitHub close issues](https://xpandshields.azurewebsites.net/github/issues-closed/eXpandFramework/eXpand/LookupCascade.svg)](https://github.com/eXpandFramework/eXpand/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aclosed+sort%3Aupdated-desc+label%3AStandalone_XAF_Modules+LookupCascade)
 # About 
 
-The `Reactive.Logger` module monitors calls to the Reactive delegates (OnNext, OnSubscribe, OnDispose, OnCompleted, OnError) and persists the calls info in the application datastore. For more head to the details section.
+The `LookupCascade` module is designed to cascade/synchronize declaratively a PropertyEditor pair directly on the client without callbacks thus optimizing performance.
 
 ## Installation 
 1. First you need the nuget package so issue this command to the `VS Nuget package console` 
 
-   `Install-Package Xpand.XAF.Modules.Reactive.Logger`.
+   `Install-Package Xpand.XAF.Modules.LookupCascade`.
 
-    The above only references the dependencies and nexts steps are mandatory.
+    The above only references the dependencies and next steps are mandatory.
 
 2. [Ways to Register a Module](https://documentation.devexpress.com/eXpressAppFramework/118047/Concepts/Application-Solution-Components/Ways-to-Register-a-Module)
 or simply add the next call to your module constructor
     ```cs
-    RequiredModuleTypes.Add(typeof(Xpand.XAF.Modules.Reactive..Logger.ReactiveLoggerModule));
+    RequiredModuleTypes.Add(typeof(Xpand.XAF.Modules.LookupCascadeModule));
     ```
 
 ## Versioning
 The module is **not bound** to **DevExpress versioning**, which means you can use the latest version with your old DevExpress projects [Read more](https://github.com/eXpandFramework/XAF/tree/master/tools/Xpand.VersionConverter).
 
 The module follows the Nuget [Version Basics](https://docs.microsoft.com/en-us/nuget/reference/package-versioning#version-basics).
+
 ## Dependencies
+
 `.NetFramework: net461`
 
 |<!-- -->|<!-- -->
@@ -50,44 +52,29 @@ Xpand.XAF.Modules.Reactive.ReactiveModuleBase.Unload(typeof(Xpand.XAF.Modules.Lo
 ```
 
 ## Details
-The module extends the `IModelReactiveModules` to provide a list TraceSources allowing to configure them further. All reactive modules will be in this list. 
-![image](https://user-images.githubusercontent.com/159464/64830050-63c43a00-d5d7-11e9-919d-ac5df92646af.png)
 
-All messages are stored in the local database using the `TraceEvent` BO and you can visualize them in ListView as shown in the next shot.
-![image](https://user-images.githubusercontent.com/159464/66390603-ad842280-e9d3-11e9-840a-e3035bf0fefb.png)
+**Credits:** to the Company that [sponsor](https://github.com/sponsors/apobekiaris) the initial implmentation of this module.
 
-All messages are buffered until after the logon where we have a valid database and then stored in the database. However there is also a file logging which happens on Realtime and can be found in path with the `_RXLogger.log` suffix.
+Assuming you have a domain like:
+![image](https://user-images.githubusercontent.com/159464/79579820-c3844580-80d0-11ea-9ca5-2b7d1fe16b59.png)
 
-To initialize the TraceSources that operate before model e.g. ModelMapper add the following to your configuration file (see [How to: Create and Initialize Trace Sources](https://docs.microsoft.com/en-us/dotnet/framework/debug-trace-profile/how-to-create-and-initialize-trace-sources)).
+To cascade the Product, Accesory pair you need to follow the next steps in order.
 
-```xml
-<?xml version="1.0" encoding="utf-8" ?>
-<configuration>  
-  <system.diagnostics>  
-    <sources>  
-      <source name="ModelMapperModule" switchName="sourceSwitch" switchType="System.Diagnostics.SourceSwitch">  
-      </source>  
-    </sources>  
-    <switches>  
-      <add name="sourceSwitch" value="Verbose"/>  
-    </switches>  
-  </system.diagnostics>  
-</configuration>
-```
+1. Assign the `ASPxLookupCascadePropertyEditor` to both the Product and Order to an Order DetailView or ListView.
+2. The module extends the `IModelPropertyEditor` with a `LookupCascade` property visible only if the member uses the `ASPxLookupCascadePropertyEditor`. Configure the Product `LookupCascade.CascadeMemberViewItem` model attribute to point to the Assecory MemberViewItem.
+3. Configure the `CascadeColumnFilter` to point to the `visible` Product key column found in the Accesory_LookupListView. To hide this key column set the column `ClientVisible` in the Assecory_LookupListView.
+4. Optionaly set the `Synhronize` attribute to true, so when you chose an Accesory with a blank Product it will fill the matching Product for you.
+5. Configure the LookupViews client datasources using the `Application/ReactiveModules/LookupCascade/ClientDatasource/LookupViews` model node. The module will serialize the participating lookupviews and send them to the client once where the client scripts will then use to cascade and synchronize the editors.
+
+Limitations: The module stores the datasources to the SessionStorage which has a limit of 5mb. However they are compressed so you can store a really large number of objects. The sessionstorage is not persistent and dies when the browser is closed.
+
+Possibl future improvments: 
+
+1. Live datasource synchronization instead of restarting the browser.
+
 
 ### Tests
 The module is tested on Azure for each build with these [tests](https://github.com/eXpandFramework/Packages/tree/master/src/Tests/Xpand.XAF.s.LookupCascade.LookupCascade). 
 All Tests run as per our [Compatibility Matrix](https://github.com/eXpandFramework/DevExpress.XAF#compatibility-matrix)
 ### Examples
-
-The module  can be used with all packages that use the API from Xpand.XAF.Modules.Reactive. It will persist the calls to the datastore using the `TraceEvent` object. Below we analyze what the logger logs when used from the [Xpand.XAF.Modules.Reactive.Logger.Client.Win](https://github.com/eXpandFramework/DevExpress.XAF/tree/lab/src/Modules/Reactive.Logger.Client.Win). 
-![image](https://user-images.githubusercontent.com/159464/65377524-f2ab1380-dcb5-11e9-9861-c8c1d8381023.png)
-Clarification: The client application is designed to received the remote logs in real-time of other XAF applications, it does it using the RX API because the [ReactiveLogger](https://github.com/eXpandFramework/DevExpress.XAF/tree/lab/src/Modules/Reactive.Logger), [ReactiveLoggerHub](https://github.com/eXpandFramework/DevExpress.XAF/tree/lab/src/Modules/Reactive.Logger.Hub), [OneView](https://github.com/eXpandFramework/DevExpress.XAF/tree/lab/src/Modules/OneView), [GridListEditor](https://github.com/eXpandFramework/DevExpress.XAF/tree/lab/src/Modules/GridListEditor) and [Reactive](https://github.com/eXpandFramework/DevExpress.XAF/tree/lab/src/Modules/Reactive    ) modules are installed, so this means it is like just any other XAF application and can log itself the same way. Let us analyze what we see when it starts reading it from bottom to top (Please give a brief to the previous links to understand better the analysis):
-
-1. We have `7` subscriptions/rows (`7th column`) in the `RXLoggerClientApp (2nd column)` from the `OneView, Reactive, GridListEditor `modules (`3rd column`).  On `4th column` we have the `location` of each subscription. 
-So from bottom to top, we can see that the `OneViewModule ShowView and HideMainWindow `methods will execute, apparently doing what their names implies but we do not know when this will happen, at the moment its only a subscription. We also see the same with the `GridListEditor and its RememberTopRow `method. Finally there is the `ReactiveModule` that subscribed to emit `WhenWindowCreated 2 times and 1 WhenViewOneFrame`. 
-2. Now it's emit time `(OnNext) 6 times (7th column)` where we can understand that the the application `IsLoggedOn`. The `WhenWindowCreated called 3 times `which makes partially sense as we only had 2 subscription from step 1, probably the other one was before our analysis start. Next we see that an `ObjectSpace created` leading to `CompatibilityChecked`. Here we have again multiple emition from these method which makes it unclear what is happening but we can also guess depending on past and future calls. Either way we know that we are just after logon when at least one ObjectSpace was just created therefore the database exists.
-3. From step 2 we know we after logon therefore the user model is also merged giving the signal to the `ReactiveLoggerHubModule` which gets the 30 listening ports 61456, 61486 (last column) with the 
-4. Trash these rows as they do not tell us more than that an ObjectSpaceCreated or using the powerful DevExpress Grid,  filter out the Reactive modules calls as it tends to get chatty.
-5. The rest of the rows follow the same pattern with the GridListEditor and OneView modules on the lead.
 
