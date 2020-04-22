@@ -111,7 +111,7 @@ Below is the model describing the above configuration used from the related EayT
 </Application>
 ```
 
-Next is a screencast of a ListView cascade where as you see there are no callbacks although all view context are supported.
+Next is a screencast of a ListView cascade where as you see there are `no callbacks` and all editors cascade/synchronization is done on the client.
 
 ![8h2FsWIk3E](https://user-images.githubusercontent.com/159464/79941231-7acfe200-846c-11ea-83c6-9b16bc80b4c0.gif)
 
