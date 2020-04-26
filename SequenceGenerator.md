@@ -44,18 +44,20 @@ The module follows the Nuget [Version Basics](https://docs.microsoft.com/en-us/n
 
 To `Step in the source code` you need to `enable Source Server support` in your Visual Studio/Tools/Options/Debugging/Enable Source Server Support. See also [How to boost your DevExpress Debugging Experience](https://github.com/eXpandFramework/DevExpress.XAF/wiki/How-to-boost-your-DevExpress-Debugging-Experience#1-index-the-symbols-to-your-custom-devexpresss-installation-location).
 
-If the package is installed in a way that you do not have access to uninstall it, then you can `unload` it with the next call at the contructor of your module.
+If the package is installed in a way that you do not have access to uninstall it, then you can `unload` it with the next call at the constructor of your module.
 ```cs
 Xpand.XAF.Modules.Reactive.ReactiveModuleBase.Unload(typeof(Xpand.XAF.Modules.SequenceGenerator.SequenceGeneratorModule))
 ```
 
 ## Details
-The `SequenceGenerator` module is a well tested implementation variation of the E3459 example found in DevExpress support center. 
+The `SequenceGenerator` module is a well tested implementation variation of the E3459. 
 
-### Configuration 
-The XAF UI can be used to configure the bindisngs at tuntime as shown in the next screencast.
+In details: when any XAF database transaction starts an Exclicit UnitOfWork is used to acquire a lock to the SequenceStorage table. If the table is already locked the it retries forever, if not it queries the SequenceStorage table for all the object types that match the objects inside the transaction and assigns their binding members (e.g. a long SequenceNumber member). After the XAF transaction completes with success or with a failure the database lock is released.
 
-As you show in the previous screencast the module uses the SequenceStorage BO to store the bindings. Therefore it is possible to create sequence bindings in code by creating instance 
+##### <u>Configuration</u>
+You can configure the Sequence binding at runtime by creating instances of the SequenceStorage BO as shown in the next screencast.
+
+Because the SequenceStorage table is a normal XAF BO, it is possible to create sequence bindings in code by creating instances of that object. However we do not recommend creating instances directly but use the provided API (possibly in a ModuleUpdater) which respects additional constrains and validations.
 
 ### Tests
 The module is tested on Azure for each build with these [tests](https://github.com/eXpandFramework/Packages/tree/master/src/Tests/SequenceGenerator)
