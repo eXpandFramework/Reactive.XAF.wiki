@@ -113,16 +113,17 @@ Below is the model describing the above configuration used from the related EayT
 
 Limitations: The module stores the datasources to the [sessionStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage) which has a limit of 5mb. However they are compressed so you can store a really large number of objects. The sessionStorage is not persistent and dies when the browser is closed.
 
-``` txt
+---
 
-Possible future improvements:
+**Possible future improvements:**
 
 1. Live datasource synchronization instead of restarting the browser.
 2. Earlier datasource transmission e.g. on XafApplication.SetupCompleted event.
 3. Support for creating new objects.
 
-We estimate the above improvements to 15-20 hours. Let us know if you want us to implement them for you, or if you have other ideas and needs.
-```
+Let us know if you want us to implement them for you, or if you have other ideas and needs.
+
+---
 
 
 ### Tests
