@@ -55,7 +55,11 @@ Xpand.XAF.Modules.Reactive.ReactiveModuleBase.Unload(typeof(Xpand.XAF.Modules.Lo
 
 ## Details
 
+---
+
 **Credits:** to the Company that [sponsor](https://github.com/sponsors/apobekiaris) the initial implementation of this module.
+
+---
 
 Assuming you have a domain like:
 ![image](https://user-images.githubusercontent.com/159464/79579820-c3844580-80d0-11ea-9ca5-2b7d1fe16b59.png)

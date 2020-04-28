@@ -49,7 +49,12 @@ Xpand.XAF.Modules.Reactive.ReactiveModuleBase.Unload(typeof(Xpand.XAF.Modules.Se
 ```
 
 ## Details
+
+---
+
 **Credits:** to [Brokero](https://www.brokero.ch/de/startseite/) that [sponsor](https://github.com/sponsors/apobekiaris) the initial implementation of this module.
+
+---
 
 The `SequenceGenerator` module is a well tested implementation variation of the [E2829](https://supportcenter.devexpress.com/ticket/details/e2829/how-to-generate-a-sequential-number-for-a-persistent-object-within-a-database). The module can be configure to generate unique numerical sequences per ObjectType/memberName combination. 
 
