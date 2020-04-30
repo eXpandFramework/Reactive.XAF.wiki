@@ -3,7 +3,7 @@
 [![GitHub issues](https://xpandshields.azurewebsites.net/github/issues/eXpandFramework/expand/LookupCascade.svg)](https://github.com/eXpandFramework/eXpand/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3AStandalone_xaf_modules+LookupCascade) [![GitHub close issues](https://xpandshields.azurewebsites.net/github/issues-closed/eXpandFramework/eXpand/LookupCascade.svg)](https://github.com/eXpandFramework/eXpand/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aclosed+sort%3Aupdated-desc+label%3AStandalone_XAF_Modules+LookupCascade)
 # About
 
-The `LookupCascade` module is designed to cascade/synchronize declaratively a PropertyEditor pair directly on the client without callbacks thus optimizing performance.
+The `LookupCascade` module implements client side Cascading Filtering for Lookup List Views (No ImmediatePostData).
 
 ## Details
 
@@ -12,11 +12,17 @@ The `LookupCascade` module is designed to cascade/synchronize declaratively a Pr
 **Credits:** to the Company that [sponsor](https://github.com/sponsors/apobekiaris) the initial implementation of this module.
 
 ---
+There are many solutions for implementing [Cascading Filtering for Lookup List Views](https://docs.devexpress.com/eXpressAppFramework/112681/task-based-help/filtering/how-to-implement-cascading-filtering-for-lookup-list-views#1). 
+
+However they require a round trip to the server as the [ImmediatePostData](https://docs.devexpress.com/eXpressAppFramework/DevExpress.Persistent.Base.ImmediatePostDataAttribute) attribute must be applied and if your users are on a low speed network (regular 2G) then you will notice a few seconds delay for each round trip.
+
+This package aims to address this problem by serializing your data on the server, compress them and send them to the client where javascript will decompress each time a filtering is performed. Below are the configuration steps.
 
 Assuming you have a domain like:
+
 ![image](https://user-images.githubusercontent.com/159464/79579820-c3844580-80d0-11ea-9ca5-2b7d1fe16b59.png)
 
-To cascade the Product, Accessory pair you need to follow the next steps in order.
+To filter the Accessory lookup values based on the selected Product you need to follow the next steps in order.
 
 1. Assign the `ASPxLookupCascadePropertyEditor` to both the Product and Order to an Order DetailView or ListView.
 2. The module extends the `IModelPropertyEditor` with a `LookupCascade` property (visible only if the member uses the `ASPxLookupCascadePropertyEditor`). Configure the Product `LookupCascade.CascadeMemberViewItem` model attribute to point to the Accessory MemberViewItem.
@@ -24,7 +30,7 @@ To cascade the Product, Accessory pair you need to follow the next steps in orde
 4. Optionally set the `Synchronize` attribute to true, so when you chose an Accessory with a blank Product it will fill the matching Product for you.
 5. Configure the LookupViews client datasources using the `Application/ReactiveModules/LookupCascade/ClientDatasource/LookupViews` model node. The module will serialize the participating lookupviews and send them to the client once where the client scripts will then use to cascade and synchronize the editors.
 
-Below is the model describing the above configuration used from the related EayTest on each build.
+Next is the model describing the above configuration used from the related EayTest on each build.
 
 ```xml
 <Application>
@@ -67,7 +73,7 @@ Below is the model describing the above configuration used from the related EayT
 </Application>
 ```
 
-Limitations: The module stores the datasources to the [sessionStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage) which has a limit of 5mb. However they are compressed so you can store a really large number of objects. The sessionStorage is not persistent and dies when the browser is closed.
+Limitations: The module stores the datasources to the [sessionStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage) which has a limit of 5mb. However they are compressed so you can store a really large number of objects. The sponsored company for example has 6 editors on the same view with 50k records over over 6 columns and ths occupies 0.5Mb . Note that the sessionStorage is not persistent and dies when the browser is closed so data synchronization is done once when the browser opens.
 
 ---
 
