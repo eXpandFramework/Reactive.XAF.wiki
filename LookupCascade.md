@@ -5,54 +5,6 @@
 
 The `LookupCascade` module is designed to cascade/synchronize declaratively a PropertyEditor pair directly on the client without callbacks thus optimizing performance.
 
-## Installation
-
-1. First you need the nuget package so issue this command to the `VS Nuget package console`
-
-   `Install-Package Xpand.XAF.Modules.LookupCascade`.
-
-    The above only references the dependencies and next steps are mandatory.
-
-2. [Ways to Register a Module](https://documentation.devexpress.com/eXpressAppFramework/118047/Concepts/Application-Solution-Components/Ways-to-Register-a-Module)
-or simply add the next call to your module constructor
-
-    ```cs
-    RequiredModuleTypes.Add(typeof(Xpand.XAF.Modules.LookupCascadeModule));
-    ```
-
-## Versioning
-
-The module is **not bound** to **DevExpress versioning**, which means you can use the latest version with your old DevExpress projects [Read more](https://github.com/eXpandFramework/XAF/tree/master/tools/Xpand.VersionConverter).
-
-The module follows the Nuget [Version Basics](https://docs.microsoft.com/en-us/nuget/reference/package-versioning#version-basics).
-
-## Dependencies
-`.NetFramework: net461`
-
-|<!-- -->|<!-- -->
-|----|----
-|**DevExpress.ExpressApp**|**Any**
- |**DevExpress.ExpressApp.Web**|**Any**
-|Fasterflect.Xpand|2.0.7
- |JetBrains.Annotations|2019.1.3
- |Newtonsoft.Json|12.0.3
- |System.Reactive|4.3.2
- |Xpand.Extensions|2.201.28
- |Xpand.Extensions.Reactive|2.201.28
- |Xpand.Extensions.XAF|2.201.28
- |Xpand.Patcher|1.0.1
- |[Xpand.XAF.Modules.Reactive](https://github.com/eXpandFramework/DevExpress.XAF/tree/master/src/Modules/Xpand.XAF.Modules.Reactive)|2.201.28
- |[Xpand.VersionConverter](https://github.com/eXpandFramework/DevExpress.XAF/tree/master/tools/Xpand.VersionConverter)|2.201.7
-
-## Issues-Debugging-Troubleshooting
-
-To `Step in the source code` you need to `enable Source Server support` in your Visual Studio/Tools/Options/Debugging/Enable Source Server Support. See also [How to boost your DevExpress Debugging Experience](https://github.com/eXpandFramework/DevExpress.XAF/wiki/How-to-boost-your-DevExpress-Debugging-Experience#1-index-the-symbols-to-your-custom-devexpresss-installation-location).
-
-If the package is installed in a way that you do not have access to uninstall it, then you can `unload` it with the next call at the constructor of your module.
-```cs
-Xpand.XAF.Modules.Reactive.ReactiveModuleBase.Unload(typeof(Xpand.XAF.Modules.LookupCascade.LookupCascadeModule))
-```
-
 ## Details
 
 ---
@@ -129,10 +81,6 @@ Let us know if you want us to implement them for you, or if you have other ideas
 
 ---
 
-
-### Tests
-The module is tested on Azure for each build with these [tests](https://github.com/eXpandFramework/Packages/tree/master/src/Tests/Xpand.XAF.s.LookupCascade.LookupCascade). 
-All Tests run as per our [Compatibility Matrix](https://github.com/eXpandFramework/DevExpress.XAF#compatibility-matrix)
 ### Examples
 
 Next is a screencast of a ListView cascade where as you see there are `no callbacks` and the cascade/synchronization is done on the client.
@@ -141,4 +89,55 @@ Next is a screencast of a ListView cascade where as you see there are `no callba
 ![8h2FsWIk3E](https://user-images.githubusercontent.com/159464/79941231-7acfe200-846c-11ea-83c6-9b16bc80b4c0.gif)
 
 </twitter>
+
+## Installation
+
+1. First you need the nuget package so issue this command to the `VS Nuget package console`
+
+   `Install-Package Xpand.XAF.Modules.LookupCascade`.
+
+    The above only references the dependencies and next steps are mandatory.
+
+2. [Ways to Register a Module](https://documentation.devexpress.com/eXpressAppFramework/118047/Concepts/Application-Solution-Components/Ways-to-Register-a-Module)
+or simply add the next call to your module constructor
+
+    ```cs
+    RequiredModuleTypes.Add(typeof(Xpand.XAF.Modules.LookupCascadeModule));
+    ```
+
+## Versioning
+
+The module is **not bound** to **DevExpress versioning**, which means you can use the latest version with your old DevExpress projects [Read more](https://github.com/eXpandFramework/XAF/tree/master/tools/Xpand.VersionConverter).
+
+The module follows the Nuget [Version Basics](https://docs.microsoft.com/en-us/nuget/reference/package-versioning#version-basics).
+
+## Dependencies
+`.NetFramework: net461`
+
+|<!-- -->|<!-- -->
+|----|----
+|**DevExpress.ExpressApp**|**Any**
+ |**DevExpress.ExpressApp.Web**|**Any**
+|Fasterflect.Xpand|2.0.7
+ |JetBrains.Annotations|2019.1.3
+ |Newtonsoft.Json|12.0.3
+ |System.Reactive|4.3.2
+ |Xpand.Extensions|2.201.28
+ |Xpand.Extensions.Reactive|2.201.28
+ |Xpand.Extensions.XAF|2.201.28
+ |Xpand.Patcher|1.0.1
+ |[Xpand.XAF.Modules.Reactive](https://github.com/eXpandFramework/DevExpress.XAF/tree/master/src/Modules/Xpand.XAF.Modules.Reactive)|2.201.28
+ |[Xpand.VersionConverter](https://github.com/eXpandFramework/DevExpress.XAF/tree/master/tools/Xpand.VersionConverter)|2.201.7
+
+## Issues-Debugging-Troubleshooting
+
+To `Step in the source code` you need to `enable Source Server support` in your Visual Studio/Tools/Options/Debugging/Enable Source Server Support. See also [How to boost your DevExpress Debugging Experience](https://github.com/eXpandFramework/DevExpress.XAF/wiki/How-to-boost-your-DevExpress-Debugging-Experience#1-index-the-symbols-to-your-custom-devexpresss-installation-location).
+
+If the package is installed in a way that you do not have access to uninstall it, then you can `unload` it with the next call at the constructor of your module.
+```cs
+Xpand.XAF.Modules.Reactive.ReactiveModuleBase.Unload(typeof(Xpand.XAF.Modules.LookupCascade.LookupCascadeModule))
+```
+### Tests
+The module is tested on Azure for each build with these [tests](https://github.com/eXpandFramework/Packages/tree/master/src/Tests/Xpand.XAF.s.LookupCascade.LookupCascade). 
+All Tests run as per our [Compatibility Matrix](https://github.com/eXpandFramework/DevExpress.XAF#compatibility-matrix)
 
