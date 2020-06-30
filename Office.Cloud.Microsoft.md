@@ -28,7 +28,7 @@ First off you have to create an Azure application following the next steps:
    * If you target the XAF web click on `Add Platform`, select `Web` enter a uri like `http://localhost:2064/login.aspx` and and copy this value to your Web.Config `RedirectUri` AppSettings entry. Enable the implicit grant flow by selecting both `Access Token` and `ID Tokens`.
    * If you target the XAF win click on `Add Platform` and select `Mobile and desktop applications`. Check on one of the predefined Url e.g the https://login.live.com/oauth20_desktop.srf and copy this value to your App.Config `RedirectUri` AppSettings entry.
 6. From the left pane, select `Certificates & secrets` > New client secret. Enter a description, select the validity duration, and select Add. Copy the value into the application configuration AppSettings `MSClientSecret` entry.
-8. From the left pane, select API permissions > Add a permission to configure additional endpoint access. In the [Query the MSGraph endpoints]() you can see an example of how to use the API to query the User endpoint.
+8. From the left pane, select API permissions > Add a permission to configure additional endpoint access. In the [Query the MSGraph endpoints](https://github.com/eXpandFramework/DevExpress.XAF/tree/lab/src/Modules/Office.Cloud.Microsoft#query-the-msgraph-endpoints) you can see an example of how to use the API to query the User endpoint.
 
 
 
