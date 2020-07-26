@@ -19,9 +19,10 @@ The `Xpand.XAF.Modules.Office.Cloud.Microsoft.Todo` provides a configurable one 
 All `CRUD` operations will execute the cloud api after a successful XAF transaction. 
 
 * To `configure` the subject `Views` and the target container `Task list` you can use the model.</br>  
-
   ![image](https://user-images.githubusercontent.com/159464/87255178-264b6a00-c491-11ea-84ec-575750a3c38e.png)
 
+* To `configure` which CRUD operation will be propagated use the `SynchronizationType` attribute.</br>  
+![image](https://user-images.githubusercontent.com/159464/88489123-0b9de880-cf9b-11ea-8bc3-e8a8ac1c3d46.png)
 The package can operate without any configuration by executing a `predefined map` between the `ITask` and `OutlookTask` objects on Update and on Insert.
 
 To customize the predefined map you can use a query like the next one which suffix the OutlookTask subject with the current date:

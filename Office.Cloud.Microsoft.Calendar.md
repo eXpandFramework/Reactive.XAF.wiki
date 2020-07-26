@@ -15,23 +15,35 @@ The `Microsoft.Calendar` package integrates with the Office365 Calendar cloud se
 
 This is a `platform agnostic` module that authenticates against Azure using the [Xpand.XAF.Modules.Microsoft](https://github.com/eXpandFramework/DevExpress.XAF/tree/master/src/Modules/Office.Cloud.Microsoft) package, for details head to it's wiki page.
 
-The `Xpand.XAF.Modules.Office.Cloud.Microsoft.Calendar` provides a configurable one way synchronization between the `IEvent` Domain Components and the `Microsoft.Graph.Event` entity.
-All `CRUD` operations will execute the cloud api after a successful XAF transaction. To `configure` the subject `Views` and the target container `Calendar` you can use the model.
+The `Xpand.XAF.Modules.Office.Cloud.Microsoft.Calendar` provides a configurable `two way` synchronization between the `IEvent` Domain Components and the `Microsoft.Graph.Event` entity.
+All `CRUD` operations will execute the cloud api after a successful XAF transaction. 
+
+You can use the model to `configure`:
+
+* The subject `Views`, the target container `Calendar` and which Domain Component should be created when a `NewCloudEvent`.</br>
+![image](https://user-images.githubusercontent.com/159464/88489382-9cc18f00-cf9c-11ea-9f59-ceb22fbcd16a.png)
+* The CRUD `SynchronizationType` and the `CallDirection`.</br>
+![image](https://user-images.githubusercontent.com/159464/88489628-01c9b480-cf9e-11ea-95b3-e59e59bcd93b.png)
 
 
-![image](https://user-images.githubusercontent.com/159464/87856640-0c92a280-c929-11ea-87fd-37b42a644ccb.png)
 
-
-
-The package can operate without any configuration by executing a `predefined map` between the `IEvent` and `OutlookEvent` objects on Update and on Insert.
+The package can operate without any configuration by executing a `predefined map` between the `IEvent` and `OutlookEvent` objects on Update and on Insert for both incoming and outgoing calls.
 
 To customize the predefined map you can use a query like the next one which suffix the OutlookEvent subject with the current date:
 
 ```cs
 
-CalendarService.CustomizeUpdate.Merge(CalendarService.CustomizeInsert)
-    .Do(tuple => {
-        tuple.cloudEvent.Subject = $"{tuple.localEvent.Subject} - {DateTime.Now}";
+CalendarService.CustomizeSynchronization
+    .Do(e => {
+        var tuple = e.Instance;
+        if (tuple.mapAction != MapAction.Delete){
+            if (tuple.callDirection == CallDirection.In){
+                tuple.local.Subject = $"{tuple.cloud.Subject} - {DateTime.Now}";
+            }
+            else if (tuple.callDirection == CallDirection.Out){
+                tuple.cloud.Subject = $"{tuple.local.Subject} - {DateTime.Now}";
+            }
+        }
     })
     .Subscribe();
 ```
