@@ -3,7 +3,7 @@
 [![GitHub issues](https://xpandshields.azurewebsites.net/github/issues/eXpandFramework/expand/Office.Cloud.Microsoft.Calendar.svg)](https://github.com/eXpandFramework/eXpand/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3AStandalone_xaf_modules+Office.Cloud.Microsoft.Calendar) [![GitHub close issues](https://xpandshields.azurewebsites.net/github/issues-closed/eXpandFramework/eXpand/Office.Cloud.Microsoft.Calendar.svg)](https://github.com/eXpandFramework/eXpand/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aclosed+sort%3Aupdated-desc+label%3AStandalone_XAF_Modules+Office.Cloud.Microsoft.Calendar)
 # About 
 
-This package integrates with the Office365 Calendar cloud service.
+The `Microsoft.Calendar` package integrates with the Office365 Calendar cloud service.
 
 ## Details
 
@@ -18,22 +18,25 @@ This is a `platform agnostic` module that authenticates against Azure using the 
 The `Xpand.XAF.Modules.Office.Cloud.Microsoft.Calendar` provides a configurable one way synchronization between the `IEvent` Domain Components and the `Microsoft.Graph.Event` entity.
 All `CRUD` operations will execute the cloud api after a successful XAF transaction. To `configure` the subject `Views` and the target container `Calendar` you can use the model.
 
-![image](https://user-images.githubusercontent.com/159464/87255178-264b6a00-c491-11ea-84ec-575750a3c38e.png)
 
-The package can operate without any configuration by executing a `predefined map` between the `ITask` and `OutlookTask` objects on Update and on Insert.
+![image](https://user-images.githubusercontent.com/159464/87856640-0c92a280-c929-11ea-87fd-37b42a644ccb.png)
 
-To customize the predefined map you can use a query like the next one which suffix the OutlookTask subject with the current date:
+
+
+The package can operate without any configuration by executing a `predefined map` between the `IEvent` and `OutlookEvent` objects on Update and on Insert.
+
+To customize the predefined map you can use a query like the next one which suffix the OutlookEvent subject with the current date:
 
 ```cs
 
 CalendarService.CustomizeUpdate.Merge(CalendarService.CustomizeInsert)
-	.Do(tuple => {
-		tuple.outlookTask.Subject = $"{tuple.task.Subject} - {DateTime.Now}";
-	})
-	.Subscribe();
+    .Do(tuple => {
+        tuple.cloudEvent.Subject = $"{tuple.localEvent.Subject} - {DateTime.Now}";
+    })
+    .Subscribe();
 ```
 
-
+Cloud to local synchronization 
 **Possible future improvements:**
 
 1. Bi-Directional synchronization.
@@ -54,7 +57,7 @@ In the next screencast you can see all `CRUD` operations on the Task BO and how 
 
 </twitter>
 
-[![image](https://user-images.githubusercontent.com/159464/87556331-2fba1980-c6bf-11ea-8a10-e525dda86364.png)]((https://www.youtube.com/watch?v=8m6Yjrw2Rk0))
+[![image](https://user-images.githubusercontent.com/159464/87556331-2fba1980-c6bf-11ea-8a10-e525dda86364.png)](https://www.youtube.com/watch?v=8m6Yjrw2Rk0)
 
 
 ## Installation 
@@ -62,7 +65,7 @@ In the next screencast you can see all `CRUD` operations on the Task BO and how 
 
    `Install-Package Xpand.XAF.Modules.Office.Cloud.Microsoft.Calendar`.
 
-    The above only references the dependencies and nexts steps are mandatory.
+    The above only references the dependencies and next steps are mandatory.
 
 2. [Ways to Register a Module](https://documentation.devexpress.com/eXpressAppFramework/118047/Concepts/Application-Solution-Components/Ways-to-Register-a-Module)
 or simply add the next call to your module constructor
