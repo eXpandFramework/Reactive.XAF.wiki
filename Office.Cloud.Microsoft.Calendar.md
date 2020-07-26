@@ -43,16 +43,17 @@ CalendarService.CustomizeSynchronization
             else if (tuple.callDirection == CallDirection.Out){
                 tuple.cloud.Subject = $"{tuple.local.Subject} - {DateTime.Now}";
             }
+            e.Handled = true;
         }
     })
     .Subscribe();
 ```
+**Cloud to local synchronization:**
+The package uses [delta queries](https://docs.microsoft.com/en-us/graph/delta-query-overview) to track changes in Microsoft Graph data.
 
-Cloud to local synchronization 
 **Possible future improvements:**
 
-1. Bi-Directional synchronization.
-1. Any other need you may have.
+Any other need you may have.
 
 [Let me know](https://github.com/sponsors/apobekiaris) if you want me to implement them for you.
 
@@ -60,16 +61,16 @@ Cloud to local synchronization
 
 ### Examples
 
-In the next screencast you can see all `CRUD` operations on the Task BO and how they synchronize with the `Office365` cloud, for both `Win` and `Web`. At the bottom the [Reactive.Logger.Client.Win](https://github.com/eXpandFramework/DevExpress.XAF/tree/master/src/Modules/Reactive.Logger.Client.Win) is reporting as the module is used.
+In the next screencast you can see all `CRUD` operations on the Event BO and how they synchronize with the `Office365` Calendar, for both platforms `Win`, `Web` and both directions `Incoming`, `Outgoing`. At the bottom the [Reactive.Logger.Client.Win](https://github.com/eXpandFramework/DevExpress.XAF/tree/master/src/Modules/Reactive.Logger.Client.Win) is reporting as the module is used.
 
 <twitter>
 
 [![Xpand XAF Modules Office Cloud Microsoft Calendar](https://user-images.githubusercontent.com/159464/87413649-3e2b0700-c5d3-11ea-95d1-b44ee2f7891c.gif)
-](https://www.youtube.com/watch?v=8m6Yjrw2Rk0)
+](https://youtu.be/E90hOGf-W2I)
 
 </twitter>
 
-[![image](https://user-images.githubusercontent.com/159464/87556331-2fba1980-c6bf-11ea-8a10-e525dda86364.png)](https://www.youtube.com/watch?v=8m6Yjrw2Rk0)
+[![image](https://user-images.githubusercontent.com/159464/87556331-2fba1980-c6bf-11ea-8a10-e525dda86364.png)](https://youtu.be/E90hOGf-W2I)
 
 
 ## Installation 
