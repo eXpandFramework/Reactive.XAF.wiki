@@ -54,8 +54,7 @@ In the next screencast you can see all `CRUD` operations on the Task BO and how 
 
 </twitter>
 
-[![image](https://user-images.githubusercontent.com/159464/87556331-2fba1980-c6bf-11ea-8a10-e525dda86364.png)]((https://www.youtube.com/watch?v=8m6Yjrw2Rk0))
-
+[![image](https://user-images.githubusercontent.com/159464/87556331-2fba1980-c6bf-11ea-8a10-e525dda86364.png)](https://www.youtube.com/watch?v=8m6Yjrw2Rk0)
 
 ## Installation 
 1. First you need the nuget package so issue this command to the `VS Nuget package console` 
