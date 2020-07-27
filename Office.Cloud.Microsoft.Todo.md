@@ -23,6 +23,7 @@ All `CRUD` operations will execute the cloud api after a successful XAF transact
 
 * To `configure` which CRUD operation will be propagated use the `SynchronizationType` attribute.</br>  
 ![image](https://user-images.githubusercontent.com/159464/88489123-0b9de880-cf9b-11ea-8bc3-e8a8ac1c3d46.png)
+
 The package can operate without any configuration by executing a `predefined map` between the `ITask` and `OutlookTask` objects on Update and on Insert.
 
 To customize the predefined map you can use a query like the next one which suffix the OutlookTask subject with the current date:
