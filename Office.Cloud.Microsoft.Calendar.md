@@ -48,6 +48,7 @@ CalendarService.CustomizeSynchronization
     })
     .Subscribe();
 ```
+
 **Cloud to local synchronization:**
 The package uses [delta queries](https://docs.microsoft.com/en-us/graph/delta-query-overview) to track changes in Microsoft Graph data.
 
