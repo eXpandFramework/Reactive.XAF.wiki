@@ -22,56 +22,58 @@ First off you have to create an Azure application following the next steps:
 1. Go to [console.developers.google.com/](https://console.developers.google.com/).
 2. Select Credentials/Create Credentials/OAth client ID
 3. Select `Desktop app` or `Web application`.
-   * If web then add the Authorized redirect URI e.g. http://localhost/default.aspx and copy the same in the related XAF model attribute.
+   * If web then add the Authorized redirect URI e.g. http://localhost/default.aspx.
 5. Select Create and copy the `Your Client ID`, `Your Client Secret` to the related XAF model entry.
 7. From the left pane, select `Library` and enable for the API you want to consume.
 6. Choose the [appropriate scopes](https://developers.google.com/identity/protocols/oauth2/scopes) and copy them into the related model attribute.
 1. The related XAF model is available at:
-   ![image](https://user-images.githubusercontent.com/159464/86536412-f1b73b80-beef-11ea-8cca-490aeb16bb7d.png)
+   ![image](https://user-images.githubusercontent.com/159464/89741475-5723bc80-da9a-11ea-81d4-e8c115a3d8f6.png)
 
 
 #### Authentication
 
 The module `does not replace nor requires` the XAF authentication. The module will use the credentials from the application configuration file authenticate/link it self with the Azure application. To authenticate, the end user must execute the `Sign in with Google` action. If XAF has security installed the action is only active in current user profile, else it is always active. Once there is a valid authentication the Sign in with Google action will be deactivated and the `Sing out Google` will be activated.
 
-For both platforms once the user authenticated the `RefreshToken` and `AccessToken` will be saved with the help of the `MSAuthentication` business object. When the AccessToken expires the module will use the RefreshToken to `silently` request a new AccessToken until the lifetime limit reached `(6 months)`. If the MSAuthentication contains data for the current user and a new AccessToken cannot be acquired, a message will notify the end user to navigate to his/her profile for authentication.
+For both platforms once the user authenticated the `RefreshToken` and `AccessToken` will be saved with the help of the `GoogleAuthentication` business object. When the AccessToken expires the module will use the RefreshToken to `silently` request a new AccessToken. The RefreshToken never expires. If the GoogleAuthentication contains data for the current user and a new AccessToken cannot be acquired, a message will notify the end user to navigate to his/her profile for authentication.
 
-#### Query the MSGraph endpoints
+#### Query the Google People api
 
-In the screencast on the examples section, we executed the `Show MS Account Info` action to display a popup view with all the details of the connected MS account. Below is all the module code used for it:
+In the screencast on the examples section, we executed the `Show Google Account Info` action to display a popup view with all the details of the connected Google account. Below is all the module code used for it:
 
 ```cs
 
-internal static class ShowMSAccountInfoService{
-	// The ShowMSAccountInfo action declaration. Refer to the Reactive module wiki for details
-	public static SimpleAction ShowMSAccountInfo(this (AgnosticModule, Frame frame) tuple) => 
-		tuple.frame.Action(nameof(ShowMSAccountInfo)).As<SimpleAction>();
+internal static class ShowGoogleAccountInfoService{
+	//action declaration refer to the Reactive module wiki
+	public static SimpleAction ShowGoogleAccountInfo(this (AgnosticModule, Frame frame) tuple) 
+		=> tuple.frame.Action(nameof(ShowGoogleAccountInfo)).As<SimpleAction>();
 
-	public static IObservable<Unit> ShowMSAccountInfo(this ApplicationModulesManager manager){
-		//export the Google.Graph.User as we want to display as XAF view for it
-		manager.Modules.OfType<AgnosticModule>().First().AdditionalExportedTypes.Add(typeof(Google.Graph.User));
-		//The ShowMSAccountInfo registration. Refer to the Reactive module wiki for details.
-		//also we publish the registration as we want to reuse it without running it twice
-		var registerViewSimpleAction = manager.RegisterViewSimpleAction(nameof(ShowMSAccountInfo)).ActivateInUserDetails().Publish().RefCount(); 
-		//when the application is available at runtime we chain the ShowMSAccountInfo action execute event to the ShowAccountInfoView method
-		return manager.WhenApplication(application => registerViewSimpleAction.WhenExecute().ShowAccountInfoView().ToUnit())
-			//subscribe early before an application is created to expose the action to the design time enviroment.
+	public static IObservable<Unit> ShowGoogleAccountInfo(this ApplicationModulesManager manager){
+		//export the google EmailAddress so we can display a XAF view for it
+		manager.Modules.OfType<AgnosticModule>().First().AdditionalExportedTypes.Add(typeof(EmailAddress));
+		var registerViewSimpleAction = manager.RegisterViewSimpleAction(nameof(ShowGoogleAccountInfo)).ActivateInUserDetails().Publish().RefCount(); 
+		return manager.WhenApplication(application 
+				//when the action executed show the Info View
+				=> registerViewSimpleAction.WhenExecute().ShowAccountInfoView().ToUnit())
+			//register the action for the design time Model Editor
 			.Merge(registerViewSimpleAction.ToUnit());
 	}
 
-	private static IObservable<User> ShowAccountInfoView(this IObservable<SimpleActionExecuteEventArgs> source) =>
-		source.SelectMany(e => {
-				e.ShowViewParameters.CreatedView = e.Action.Application.NewView(ViewType.DetailView, typeof(User));
+	private static IObservable<Person> ShowAccountInfoView(this IObservable<SimpleActionExecuteEventArgs> source) 
+		=> source.SelectMany(e => {
+				e.ShowViewParameters.CreatedView = e.Action.Application.NewView(ViewType.DetailView, typeof(EmailAddress));
 				e.ShowViewParameters.TargetWindow = TargetWindow.NewWindow;
-				//we get the OutlookUser and display it on a view
-				return e.Action.Application.OutlookUser().ObserveOn(SynchronizationContext.Current)
-					.Do(user => e.ShowViewParameters.CreatedView.CurrentObject = user);
+				return e.Action.Application.GoogleUser().ObserveOn(SynchronizationContext.Current)
+					.Do(user => e.ShowViewParameters.CreatedView.CurrentObject = user.EmailAddresses.First());
 			});
 
-	//authorize to get the MSClient and use it to query the Me endpoint
-	private static IObservable<User> OutlookUser(this XafApplication application) =>
-		application.AuthorizeMS().SelectMany(client => client.Me.Request().GetAsync());
-}
+	private static IObservable<Person> GoogleUser(this XafApplication application) 
+	//authorize and then create the PeopleService to retrieve the auth google Person
+		=> application.AuthorizeGoogle().NewService<PeopleService>()
+			.SelectMany(service => {
+				var request = service.People.Get("people/me");
+				request.RequestMaskIncludeField = "person.emailAddresses";
+				return request.ExecuteAsync(); //
+			});
 
 
 ```
