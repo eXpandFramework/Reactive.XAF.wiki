@@ -15,25 +15,25 @@ This package integrates with the Google Tasks cloud service.
 
 This is a `platform agnostic` module that authenticates against the Google Task service using the [Xpand.XAF.Modules.Google](https://github.com/eXpandFramework/DevExpress.XAF/tree/master/src/Modules/Office.Cloud.Google) package, for details head to it's wiki page.
 
-The `Xpand.XAF.Modules.Office.Cloud.Google.Tasks` provides a configurable one way synchronization between the `ITask` Domain Components and the `Microsoft.Graph.OutlookTask` entity.
+The `Xpand.XAF.Modules.Office.Cloud.Google.Tasks` provides a configurable one way synchronization between the `ITask` Domain Components and the `Google.Apis.Tasks.v1.Data.Task` entity.
 All `CRUD` operations will execute the cloud api after a successful XAF transaction. 
 
 * To `configure` the subject `Views` and the target container `Task list` you can use the model.</br>  
-  ![image](https://user-images.githubusercontent.com/159464/87255178-264b6a00-c491-11ea-84ec-575750a3c38e.png)
+  ![image](https://user-images.githubusercontent.com/159464/90819442-aab6c580-e338-11ea-8f9c-6e87f7dc35e9.png)
 
 * To `configure` which CRUD operation will be propagated use the `SynchronizationType` attribute.</br>  
-![image](https://user-images.githubusercontent.com/159464/88489123-0b9de880-cf9b-11ea-8bc3-e8a8ac1c3d46.png)
+![image](https://user-images.githubusercontent.com/159464/90819817-20bb2c80-e339-11ea-9ed7-3a636753ecda.png)
 
-The package can operate without any configuration by executing a `predefined map` between the `ITask` and `OutlookTask` objects on Update and on Insert.
+The package can operate without any configuration by executing a `predefined map` between the `ITask` and `Google.Apis.Tasks.v1.Data.Task` objects on Update and on Insert.
 
-To customize the predefined map you can use a query like the next one which suffix the OutlookTask subject with the current date:
+To customize the predefined map you can use a query like the next one which suffix the Google.Apis.Tasks.v1.Data.Task subject with the current date:
 
 ```cs
 
-TodoService.CustomizeSynchronization
+GoogleTasksService.CustomizeSynchronization
     .Do(e => {
         if (e.Instance.mapAction != MapAction.Delete){
-            e.Instance.cloud.Subject = $"{e.Instance.local.Subject} - {DateTime.Now}";
+            e.Instance.cloud.Title = $"{e.Instance.local.Subject} - {DateTime.Now}";
             e.Handled = true;
         }
     })
@@ -53,16 +53,16 @@ TodoService.CustomizeSynchronization
 
 ### Examples
 
-In the next screencast you can see all `CRUD` operations on the Task BO and how they synchronize with the `Office365` cloud, for both `Win` and `Web`. At the bottom the [Reactive.Logger.Client.Win](https://github.com/eXpandFramework/DevExpress.XAF/tree/master/src/Modules/Reactive.Logger.Client.Win) is reporting as the module is used.
+In the next screencast you can see all `CRUD` operations on the Task BO and how they synchronize with the `Google` cloud, for both `Win` and `Web`. At the bottom the [Reactive.Logger.Client.Win](https://github.com/eXpandFramework/DevExpress.XAF/tree/master/src/Modules/Reactive.Logger.Client.Win) is reporting as the module is used.
 
 <twitter>
 
-[![Xpand XAF Modules Office Cloud Microsoft Todo](https://user-images.githubusercontent.com/159464/87413649-3e2b0700-c5d3-11ea-95d1-b44ee2f7891c.gif)
-](https://www.youtube.com/watch?v=8m6Yjrw2Rk0)
+[![Xpand XAF Modules Office Cloud Google Tasks](https://user-images.githubusercontent.com/159464/90682880-56dfaa00-e26e-11ea-981b-d6179572e945.gif)
+](https://youtu.be/rxEnuRzY-PA)
 
 </twitter>
 
-[![image](https://user-images.githubusercontent.com/159464/87556331-2fba1980-c6bf-11ea-8a10-e525dda86364.png)](https://www.youtube.com/watch?v=8m6Yjrw2Rk0)
+[![image](https://user-images.githubusercontent.com/159464/87556331-2fba1980-c6bf-11ea-8a10-e525dda86364.png)](https://youtu.be/rxEnuRzY-PA)
 
 ## Installation 
 1. First you need the nuget package so issue this command to the `VS Nuget package console` 
