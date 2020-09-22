@@ -50,7 +50,7 @@ CalendarService.CustomizeSynchronization
 ```
 
 **Cloud to local synchronization:**
-The package track changes using synchronization tokens.
+The package track changes using [synchronization tokens](https://developers.google.com/calendar/v3/sync).
 
 
 > The first time the run method is called it will perform a full sync and store the sync token. On each subsequent execution it will load the saved sync token and perform an incremental sync.
