@@ -17,6 +17,7 @@ is very useful when you work in VS with large projects as it uses a grid to allo
 ![image](https://user-images.githubusercontent.com/159464/75141828-769c7800-56fa-11ea-9498-49374bb96fae.png)
 
 > The XAF Solution Model List in some systems may have transparency issues. To fix it uncheck the VS Menu/Options/Environment/General/Optimize Rendering...
+
 Next you will get instructions on how to use the XpandModelEditor with Rider or Visual Studio or Explorer without the VSIX.
 
 ## Installation
