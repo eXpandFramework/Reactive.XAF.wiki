@@ -1,22 +1,38 @@
-![](https://xpandshields.azurewebsites.net/nuget/v/Xpand.XAF.Modules.Office.Cloud.Google.Calendar.svg?&style=flat) ![](https://xpandshields.azurewebsites.net/nuget/dt/Xpand.XAF.Modules.Office.Cloud.Google.Calendar.svg?&style=flat)
+![](https://xpandshields.azurewebsites.net/nuget/v/Xpand.XAF.Modules.Office.DocumentStyleManager.svg?&style=flat) ![](https://xpandshields.azurewebsites.net/nuget/dt/Xpand.XAF.Modules.Office.DocumentStyleManager.svg?&style=flat)
 
-[![GitHub issues](https://xpandshields.azurewebsites.net/github/issues/eXpandFramework/expand/Office.Cloud.Google.Calendar.svg)](https://github.com/eXpandFramework/eXpand/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3AStandalone_xaf_modules+label%3AOffice.Cloud.Google.Calendar) [![GitHub close issues](https://xpandshields.azurewebsites.net/github/issues-closed/eXpandFramework/eXpand/Office.Cloud.Google.Calendar.svg)](https://github.com/eXpandFramework/eXpand/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aclosed+sort%3Aupdated-desc+label%3AStandalone_XAF_Modules+label%3AOffice.Cloud.Google.Calendar)
+[![GitHub issues](https://xpandshields.azurewebsites.net/github/issues/eXpandFramework/expand/Office.DocumentStyleManager.svg)](https://github.com/eXpandFramework/eXpand/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3AStandalone_xaf_modules+label%3AOffice.DocumentStyleManager) [![GitHub close issues](https://xpandshields.azurewebsites.net/github/issues-closed/eXpandFramework/eXpand/Office.DocumentStyleManager.svg)](https://github.com/eXpandFramework/eXpand/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aclosed+sort%3Aupdated-desc+label%3AStandalone_XAF_Modules+label%3AOffice.DocumentStyleManager)
 # About 
 
-The `Google.Calendar` package integrates with the Google Calendar cloud service.
+The DocumentStyleManager can massively re-brand a large number of documents using style templates.
 
 ## Details
 
 ---
 
-**Credits:** to [Brokero](https://www.brokero.ch/de/startseite/) that [sponsor](https://github.com/sponsors/apobekiaris) the initial implementation of this module.
+**Credits:** to the Company (wants anonymity) that [sponsor](https://github.com/sponsors/apobekiaris) the initial implementation of this module.
 
 ---
 
-This is a `platform agnostic` module that authenticates against Google using the [Xpand.XAF.Modules.Google](https://github.com/eXpandFramework/DevExpress.XAF/tree/master/src/Modules/Office.Cloud.Google) package, for details head to it's wiki page.
+This is a `platform agnostic` module that can be used to configure templates that can be applied to XAF domain components that contain members which store RTF documents.
 
-The `Xpand.XAF.Modules.Office.Cloud.Google.Calendar` provides a configurable `two way` synchronization between the `IEvent` Domain Components and the `Google.Apis.Calendar.v3.Event` entity.
-All `CRUD` operations will execute the cloud api after a successful XAF transaction. 
+### Template Generation
+
+Using the UI, the end user, from a predefined detailView can execute the `Style Manager` SingleChoice action to display the manager view for template generation or for re-branding of the documents contained in the DetailView Domain Component.
+
+* To configure for which members populate the StyleManager SingleChoiceAction you can use the model as in the next image.
+
+  ![image](https://user-images.githubusercontent.com/159464/94731917-34ad7180-036e-11eb-962a-4717cbc90681.png)
+
+* In the `ImportStyles` node you can configure which views contain Domain Components that will be used in case you need to import styles from other documents while you generating the template.
+
+   ![image](https://user-images.githubusercontent.com/159464/94734081-5d833600-0371-11eb-9c8c-2ccf44a07cd9.png)
+
+* The `ApplyTemplateListViews` node contain the ListViews where you can apply the generated template.
+  
+  ![image](https://user-images.githubusercontent.com/159464/94734174-89062080-0371-11eb-9e9b-4222fa896d20.png)
+Additional options are available as DocumentStyManager attributes.
+
+![image](https://user-images.githubusercontent.com/159464/94733854-11d08c80-0371-11eb-8841-610163d19fbb.png)
 
 You can use the model to `configure`:
 
@@ -81,14 +97,14 @@ In the next screencast you can see all `CRUD` operations on the Event BO and how
 ## Installation 
 1. First you need the nuget package so issue this command to the `VS Nuget package console` 
 
-   `Install-Package Xpand.XAF.Modules.Office.Cloud.Google.Calendar`.
+   `Install-Package Xpand.XAF.Modules.Office.DocumentStyleManager`.
 
     The above only references the dependencies and next steps are mandatory.
 
 2. [Ways to Register a Module](https://documentation.devexpress.com/eXpressAppFramework/118047/Concepts/Application-Solution-Components/Ways-to-Register-a-Module)
 or simply add the next call to your module constructor
     ```cs
-    RequiredModuleTypes.Add(typeof(Xpand.XAF.Modules.Office.Cloud.Google.CalendarModule));
+    RequiredModuleTypes.Add(typeof(Xpand.XAF.Modules.Office.DocumentStyleManagerModule));
     ```
 ## Versioning
 The module is **not bound** to **DevExpress versioning**, which means you can use the latest version with your old DevExpress projects [Read more](https://github.com/eXpandFramework/XAF/tree/master/tools/Xpand.VersionConverter).
@@ -123,10 +139,10 @@ To `Step in the source code` you need to `enable Source Server support` in your 
 
 If the package is installed in a way that you do not have access to uninstall it, then you can `unload` it with the next call at the constructor of your module.
 ```cs
-Xpand.XAF.Modules.Reactive.ReactiveModuleBase.Unload(typeof(Xpand.XAF.Modules.Office.Cloud.Google.Calendar.Office.Office.Cloud.Google.CalendarModule))
+Xpand.XAF.Modules.Reactive.ReactiveModuleBase.Unload(typeof(Xpand.XAF.Modules.Office.DocumentStyleManager.Office.Office.DocumentStyleManagerModule))
 ```
 
 ### Tests
-The module is tested on Azure for each build with these [tests](https://github.com/eXpandFramework/Packages/tree/master/src/Tests/Xpand.XAF.s.Office.Office.Cloud.Google.Calendar.Office.Office.Cloud.Google.Calendar). 
+The module is tested on Azure for each build with these [tests](https://github.com/eXpandFramework/Packages/tree/master/src/Tests/Xpand.XAF.s.Office.Office.DocumentStyleManager.Office.Office.DocumentStyleManager). 
 All Tests run as per our [Compatibility Matrix](https://github.com/eXpandFramework/DevExpress.XAF#compatibility-matrix)
 
